@@ -1,0 +1,160 @@
+INHERITANCE
+1.Basic Inheritance
+class Animal {
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.eat();   // inherited method
+        d.bark();
+    }
+}
+
+1.Constructor Inheritance
+class Person {
+    String name;
+
+    Person(String name) {
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+    }
+}
+
+class Employee extends Person {
+    int salary;
+
+    Employee(String name, int salary) {
+        super(name);  // calling parent constructor
+        this.salary = salary;
+    }
+
+    void showDetails() {
+        display();
+        System.out.println("Salary: " + salary);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Employee e = new Employee("John", 50000);
+        e.showDetails();
+    }
+}
+
+2.Method overriding:
+class Bank {
+    double getInterestRate() {
+        return 5.0;
+    }
+}
+
+class SBI extends Bank {
+    @Override
+    double getInterestRate() {
+        return 6.5;
+    }
+}
+
+class HDFC extends Bank {
+    @Override
+    double getInterestRate() {
+        return 7.0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Bank b = new SBI();
+        System.out.println(b.getInterestRate());
+    }
+}
+3.Multilevel Inheritance
+class Vehicle {
+    void start() {
+        System.out.println("Vehicle starts");
+    }
+}
+
+class Car extends Vehicle {
+    void drive() {
+        System.out.println("Car drives");
+    }
+}
+
+class ElectricCar extends Car {
+    void charge() {
+        System.out.println("Electric car charging");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ElectricCar e = new ElectricCar();
+        e.start();
+        e.drive();
+        e.charge();
+    }
+}
+4.Why Java doesn't support Multiple Inheritance (Classes)?
+
+Because of Diamond Problem
+
+Example:
+
+       A
+      / \
+     B   C
+      \ /
+       D
+6.Abstract Class
+abstract class Shape {
+    abstract double area();
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    double area() {
+        return 3.14 * radius * radius;
+    }
+}
+
+class Rectangle extends Shape {
+    double length, width;
+
+    Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+
+    double area() {
+        return length * width;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape s1 = new Circle(5);
+        Shape s2 = new Rectangle(4, 6);
+
+        System.out.println(s1.area());
+        System.out.println(s2.area());
+    }
+}
